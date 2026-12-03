@@ -1,133 +1,75 @@
 import { LegalDocumentPage } from './LegalDocumentPage'
 
+// Términos y Condiciones, texto del 03/12/2026. Se acepta junto con la Política de Privacidad (su versión es la que se
+// graba en users.terms_version).
+const UPDATED_AT = '3/12/2026'
+
+const SECTIONS: { title: string; text: string }[] = [
+  {
+    title: '1. Quién presta el servicio.',
+    text: 'Los servicios de estética los presta Loren Estudio de Belleza, de Lorena Gonzalez (Posadas, Misiones). Nexa es la plataforma web con la que reservás, desarrollada y mantenida por Emily Noralí Kohler, que no presta los servicios de belleza ni fija sus precios.',
+  },
+  {
+    title: '2. Aceptación.',
+    text: 'Al crear tu cuenta aceptás estos términos y la Política de Privacidad vigente. Guardamos la fecha, la hora y la versión que aceptaste. Si no estás de acuerdo, no uses el servicio.',
+  },
+  {
+    title: '3. Qué podés hacer en la plataforma.',
+    text: 'Reservar turnos, pagar la seña, ver y gestionar tus turnos y, si la tienda está activa, comprar productos. Las reservas se hacen únicamente en la plataforma. El ícono de WhatsApp sirve para consultas al estudio y, si preferís no pagar con Mercado Pago, para coordinar la seña con Loren.',
+  },
+  {
+    title: '4. Tus responsabilidades.',
+    text: 'Dar información correcta y completa al registrarte. Mantener en secreto tu contraseña. No usar la plataforma para actividades ilícitas ni fraudulentas, ni para acceder a cuentas de otras personas o interferir con el sistema. Cumplir las reglas de cancelación del punto 6.',
+  },
+  {
+    title: '5. Seña y pagos.',
+    text: 'Para reservar se paga una seña que define Loren, hoy de $5.000 por turno. Vas a ver el monto antes de confirmar. El pago se hace con Mercado Pago (tarjeta o transferencia) y la seña se acredita directamente en la cuenta de Loren. Si elegís Mercado Pago y no pagás dentro de los 20 minutos, el turno se cancela y el horario queda libre. Si coordinás la seña por WhatsApp, el turno no se libera solo.',
+  },
+  {
+    title: '6. Cancelación, reprogramación y ausencia.',
+    text: 'Si cancelás con 12 horas o más de anticipación, se te devuelve la seña completa. Si cancelás con menos de 12 horas, o no venís sin avisar, Loren retiene el 100 % de la seña. La tolerancia de llegada es de 30 minutos: pasado ese tiempo el turno pasa a «No asistió», el horario sigue ocupado y la seña queda retenida según la regla anterior. Podés reprogramar tu turno sin límite de veces, sujeto a disponibilidad, y la seña se mantiene para el nuevo turno. Si contrataste un combo y cancelás una parte, se anulan solo esos servicios y la seña se ajusta a los que quedan. Si cancelaste y no habías pagado la seña, no hay reembolso. Loren puede aceptar excepciones por fuerza mayor: consultá por WhatsApp.',
+  },
+  {
+    title: '7. Derecho de arrepentimiento.',
+    text: 'Como la compra es a distancia, tenés derecho a revocar la aceptación según el art. 34 de la Ley 24.240. Para ejercerlo, escribí a lorenestudiodebelleza@gmail.com indicando tu turno o tu compra, sin trámite previo, y te damos un código de registro de tu solicitud dentro de las 24 horas. La ley exceptúa el caso en que ya usaste el servicio. Las reglas de cancelación del punto 6 no limitan este derecho.',
+  },
+  {
+    title: '8. Responsabilidad.',
+    text: 'Procuramos que la plataforma funcione de forma continua, pero puede haber interrupciones por mantenimiento o fallas técnicas de proveedores. Loren no responde por esas interrupciones ni por la información incorrecta que cargues. Nada de estos términos limita derechos que la ley no permite limitar.',
+  },
+  {
+    title: '9. Privacidad y cookies.',
+    text: 'El tratamiento de tus datos personales y el uso de cookies se rigen por la Política de Privacidad.',
+  },
+  {
+    title: '10. Propiedad intelectual.',
+    text: 'El software y el diseño de Nexa pertenecen a Emily Noralí Kohler. El nombre, el logo y los contenidos del estudio pertenecen a Loren. Si dejás una reseña, autorizás a Loren a mostrarla. Conservás tus derechos sobre las imágenes de referencia que subas.',
+  },
+  {
+    title: '11. Cambios.',
+    text: 'Si estos términos cambian de forma relevante, te avisamos por correo antes de que rijan. La versión vigente está siempre en el sitio.',
+  },
+  {
+    title: '12. Ley aplicable y reclamos.',
+    text: 'Estos términos se rigen por la ley argentina. Los reclamos se presentan ante los tribunales ordinarios de Posadas, sin perjuicio de los derechos que la normativa de defensa del consumidor te reconoce, incluido reclamar ante la autoridad de defensa del consumidor.',
+  },
+  {
+    title: '13. Contacto.',
+    text: 'Escribí a lorenestudiodebelleza@gmail.com o consultá por WhatsApp al estudio.',
+  },
+]
+
 export function TermsConditionsPage() {
   return (
-    <LegalDocumentPage title="Términos y Condiciones">
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '12px' }}>1. Aceptación de Términos</h2>
-          <p>Al acceder y utilizar esta plataforma, aceptas estar vinculado por estos Términos y Condiciones. Si no estás de acuerdo con alguna de las disposiciones, no debes utilizar el servicio.</p>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '12px' }}>2. Descripción del Servicio</h2>
-          <p>Esta plataforma permite a clientes:</p>
-          <ul style={{ marginLeft: '20px', marginTop: '8px' }}>
-            <li>Reservar turnos de servicios profesionales</li>
-            <li>Comprar productos</li>
-            <li>Coordinar pagos y entregas</li>
-            <li>Comunicarse con profesionales a través de WhatsApp</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '12px' }}>3. Responsabilidades del Usuario</h2>
-          <ul style={{ marginLeft: '20px', marginTop: '8px' }}>
-            <li>Proporcionar información correcta y completa al registrarse</li>
-            <li>Mantener la confidencialidad de tu contraseña</li>
-            <li>No utilizar la plataforma para actividades ilícitas o fraudulentas</li>
-            <li>Cumplir con los plazos de cancelación detallados en la sección 4</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '12px' }}>4. Política de Cancelación y No-Show</h2>
-          <p>Las cancelaciones de turnos deben realizarse con <strong>12 horas de anticipación</strong>. Las cancelaciones tardías o no-shows pueden resultar en la pérdida de la seña.</p>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '8px' }}>4.1 Cancelación dentro de Plazo</h2>
-          <p>Las cancelaciones realizadas <strong>con 12 horas o más de anticipación</strong> a la hora del turno serán <strong>100% reembolsables</strong>. Se devuelve el monto total incluyendo la seña (depósito).</p>
-        </section>
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '8px' }}>4.2 Cancelación Fuera de Plazo</h2>
-          <p>Las cancelaciones realizadas <strong>menos de 12 horas antes</strong> del turno <strong>pierden la seña</strong> (depósito). El monto restante será reembolsado. Nota: Si cancelaste pero no pagaste, no hay reembolso.</p>
-        </section>
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '8px' }}>4.3 No-Show (No Asistencia)</h2>
-          <p>Si no asistes al turno programado y <strong>no lo cancelaste 12 horas antes</strong>, <strong>pierdes la seña</strong> (100% de lo pagado como depósito). El profesional no está obligado a devolver dinero en este caso.</p>
-        </section>
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '8px' }}>4.4 Cancelación Parcial (Combos)</h2>
-          <p>Si contrataste un combo (servicios simultáneos) y cancelas <strong>parcialmente</strong>, solo se anulan los servicios indicados. La seña se ajusta según los servicios remanentes.</p>
-        </section>
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '8px' }}>4.5 Depósitos (Seña)</h2>
-          <p>La seña es un <strong>depósito obligatorio</strong> para reservar tu turno. Sirve para asegurar tu compromiso. Si cancelas con plazo, recuperas la seña + el resto. Si no cumples, la pierdes.</p>
-        </section>
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '8px' }}>4.6 Reprogramación</h2>
-          <p>Puedes reprogramar tu turno a otra fecha/hora <strong>sin costo</strong> siempre que lo hagas <strong>con 12 horas de anticipación</strong>. Los cambios fuera de plazo pueden estar sujetos a disponibilidad.</p>
-        </section>
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '8px' }}>4.7 Cumplimiento Legal</h2>
-          <p>Esta política cumple con la Ley 24.240 (Defensa del Consumidor) y regulaciones sobre comercio electrónico en Argentina. Las sumas de dinero se especifican en moneda de curso legal.</p>
-        </section>
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '8px' }}>4.8 Excepciones</h2>
-          <p>El profesional puede aceptar excepciones (cancelación sin seña, reembolso tardío) por razones de fuerza mayor. Consulta a través de WhatsApp.</p>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '12px' }}>5. Pagos</h2>
-          <p>Los pagos pueden realizarse a través de:</p>
-          <ul style={{ marginLeft: '20px', marginTop: '8px' }}>
-            <li>Mercado Pago (transferencia bancaria, tarjeta de crédito)</li>
-            <li>Coordinación directa por WhatsApp</li>
-          </ul>
-          <p style={{ marginTop: '12px' }}>Al confirmar el pago, aceptas los términos de pago y la Política de Cancelación de la sección 4.</p>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '12px' }}>6. Limitación de Responsabilidad</h2>
-          <p>La plataforma se proporciona "tal como está". El propietario del negocio no es responsable por:</p>
-          <ul style={{ marginLeft: '20px', marginTop: '8px' }}>
-            <li>Interrupciones del servicio por razones técnicas o de mantenimiento</li>
-            <li>Daños indirectos derivados del uso de la plataforma</li>
-            <li>Pérdida de datos o información personal (ver Política de Privacidad)</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '12px' }}>7. Privacidad y Datos Personales</h2>
-          <p>El tratamiento de tus datos personales se rige por nuestra Política de Privacidad. Al utilizar este servicio, aceptas que tus datos sean recopilados, almacenados y procesados según lo descrito en dicha política.</p>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '12px' }}>8. Política de Cookies</h2>
-          <p>Esta plataforma utiliza cookies de sesión para autenticación.</p>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '8px' }}>8.1 ¿Qué son las Cookies?</h2>
-          <p>Las cookies son pequeños archivos almacenados en tu dispositivo que permiten a la plataforma recordar información sobre ti entre visitas.</p>
-        </section>
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '8px' }}>8.2 Cookies que Usamos</h2>
-          <p><strong>Cookies de Sesión (Obligatorias):</strong></p>
-          <ul style={{ marginLeft: '20px' }}>
-            <li><code>access_token</code> (JWT): Token de autenticación, válido 15 minutos</li>
-            <li><code>refresh_token</code> (JWT): Token para renovar sesión, válido 7 días</li>
-          </ul>
-          <p style={{ marginTop: '16px' }}><strong>Cookies de SDKs Deshabilitados:</strong></p>
-          <p>Aunque los botones de login de Google y Facebook han sido deshabilitados, los SDKs pueden estar presentes en el código base y pueden setear cookies propias (Google Analytics, Meta Pixel) en navegadores que los cargan. Estamos trabajando en remover estos completamente.</p>
-        </section>
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '8px' }}>8.3 Control de Cookies</h2>
-          <p>Puedes controlar y eliminar cookies desde tu navegador (Chrome, Firefox, Safari, etc.). Eliminar cookies te desconectará de la plataforma.</p>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '12px' }}>9. Modificación de Términos</h2>
-          <p>Nos reservamos el derecho de modificar estos términos en cualquier momento. Los cambios entrarán en vigencia inmediatamente al ser publicados. Tu uso continuado de la plataforma implica aceptación de los términos modificados.</p>
-        </section>
-
-        <section>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '12px' }}>10. Contacto</h2>
-          <p>Para consultas sobre estos términos, contáctanos a través de WhatsApp o el formulario de contacto en el sitio web.</p>
-        </section>
-
+    <LegalDocumentPage title="Términos y Condiciones" updatedAt={UPDATED_AT}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        {SECTIONS.map(({ title, text }) => (
+          <section key={title}>
+            <p style={{ margin: 0 }}>
+              <strong>{title}</strong> {text}
+            </p>
+          </section>
+        ))}
       </div>
     </LegalDocumentPage>
   )

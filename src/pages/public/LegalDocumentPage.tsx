@@ -6,10 +6,12 @@ import { usePageMeta } from '@/shared/hooks/usePageMeta'
 
 interface LegalDocumentPageProps {
   title: string
+  /** Fecha de la última actualización del texto (fija, la define quien lo redacta). Sin ella no se muestra el pie. */
+  updatedAt?: string
   children: React.ReactNode
 }
 
-export function LegalDocumentPage({ title, children }: LegalDocumentPageProps) {
+export function LegalDocumentPage({ title, updatedAt, children }: LegalDocumentPageProps) {
   const { business } = useTenant()
   const navigate = useNavigate()
   usePageMeta({ title })
@@ -45,9 +47,11 @@ export function LegalDocumentPage({ title, children }: LegalDocumentPageProps) {
           <div style={{ fontSize: '15px', lineHeight: '1.8', color: '#333', fontFamily: "'Lato', sans-serif" }}>
             {children}
           </div>
-          <div style={{ marginTop: '40px', paddingTop: '20px', borderTop: '1px solid #f0f0f0', fontSize: '12px', color: '#999' }}>
-            <p>Última actualización: {new Date().toLocaleDateString('es-AR')}</p>
-          </div>
+          {updatedAt && (
+            <div style={{ marginTop: '40px', paddingTop: '20px', borderTop: '1px solid #f0f0f0', fontSize: '12px', color: '#999' }}>
+              <p>Última actualización: {updatedAt}</p>
+            </div>
+          )}
         </div>
       </div>
     </div>
