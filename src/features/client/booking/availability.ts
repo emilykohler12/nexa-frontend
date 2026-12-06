@@ -19,6 +19,11 @@ export interface AvailabilityRow {
 export interface AvailabilityResponse {
   availability:    AvailabilityRow[]
   bookedTimes?:    string[]
+  // Turnos activos de la profesional ese día, con su inicio ("HH:mm") y su duración en minutos, y lo que dura el
+  // servicio consultado. El servidor no admite dos turnos que se pisen por duración (R-01), así que un inicio que
+  // cae adentro de otro turno no se ofrece.
+  bookedRanges?:    { time: string; duration: number }[]
+  serviceDuration?: number | null
   // "HH:mm" del primer inicio reservable; '00:00' si la fecha es futura; null si la fecha ya pasó.
   earliestStart?:  string | null
   reopenedStarts?: string[]
@@ -48,6 +53,22 @@ function dayKindOf(earliestStart: string | null | undefined): DayKind {
   return earliestStart === '00:00' ? 'future' : 'today'
 }
 
+function toMin(hhmm: string): number {
+  const [h, m] = hhmm.split(':').map(Number)
+  return h * 60 + m
+}
+
+// ¿Un turno que empieza en `time` y dura `duration` minutos se pisa con alguno de los ya reservados?
+// Los rangos son [inicio, inicio + duración): un turno que empieza justo cuando otro termina no se pisa.
+export function overlapsBooked(time: string, duration: number, ranges: { time: string; duration: number }[]): boolean {
+  const start = toMin(time)
+  const end   = start + Math.max(duration, 1)
+  return ranges.some(r => {
+    const rStart = toMin(r.time)
+    return start < rStart + Math.max(r.duration, 1) && rStart < end
+  })
+}
+
 export function slotsFromAvailability(res: AvailabilityResponse, date: string): DaySlots {
   const dayKind = dayKindOf(res.earliestStart)
   if (dayKind === 'past') return { regular: [], reopened: [], dayKind }
@@ -60,13 +81,16 @@ export function slotsFromAvailability(res: AvailabilityResponse, date: string): 
   // 14–20) — hay que juntar los turnos de todas, no solo la primera.
   const dayRows = res.availability.filter(a => a.dayOfWeek === backendDay)
   const booked = new Set(res.bookedTimes ?? [])
+  const ranges = res.bookedRanges ?? []
+  // Sin la duración del servicio se descartan al menos los inicios que caen adentro de otro turno.
+  const duration = res.serviceDuration ?? 1
   const reopened = [...new Set(res.reopenedStarts ?? [])].sort()
   const reopenedSet = new Set(reopened)
   const earliest = res.earliestStart ?? undefined
 
   const regular = dayRows
     .flatMap(row => generateSlots({ start: row.startTime, end: row.endTime }))
-    .filter(t => !booked.has(t) && !reopenedSet.has(t) && (earliest === undefined || t >= earliest))
+    .filter(t => !booked.has(t) && !reopenedSet.has(t) && !overlapsBooked(t, duration, ranges) && (earliest === undefined || t >= earliest))
 
   return { regular, reopened, dayKind }
 }
