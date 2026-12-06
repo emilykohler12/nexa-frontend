@@ -1,9 +1,9 @@
 import { LegalDocumentPage } from './LegalDocumentPage'
 import { PRIVACY_POLICY_VERSION } from '@/app/config/legal'
 
-// Texto de la Política de Privacidad, versión 2026-12 (03/12/2026). Si cambia el texto hay que subir
+// Texto de la Política de Privacidad, versión 2026-12 (texto ajustado el 06/12/2026). Si cambia el texto hay que subir
 // PRIVACY_POLICY_VERSION acá y en el backend (src/app/constants/legal.ts).
-const UPDATED_AT = '3/12/2026'
+const UPDATED_AT = '6/12/2026'
 
 const SECTIONS: { title: string; text: string }[] = [
   {
@@ -12,7 +12,7 @@ const SECTIONS: { title: string; text: string }[] = [
   },
   {
     title: '2. Qué datos recopilamos y si es obligatorio darlos.',
-    text: 'Al registrarte: nombre y correo electrónico (obligatorios), teléfono y género (opcionales) y tu contraseña, que se guarda cifrada. Sin nombre y correo no podemos crear tu cuenta. Al reservar: servicio, profesional, fecha y hora y estado del turno. De forma opcional: datos del servicio (tipo de piel, largo de cabello, diseño de referencia), si venís con acompañante y alergias (ver punto 7). Al pagar la seña: solo el identificador del pago. Los datos de tu tarjeta los procesa Mercado Pago y no llegan a Nexa. Si comprás productos: los productos, la dirección de entrega y tu teléfono. Datos técnicos: dirección IP, navegador y cookies de sesión, para mantener tu sesión y detectar fraude.',
+    text: 'Al registrarte: nombre y correo electrónico (obligatorios), teléfono y género (opcionales) y tu contraseña, que se guarda cifrada. Sin nombre y correo no podemos crear tu cuenta. Al reservar: servicio, profesional, fecha y hora y estado del turno. De forma opcional: datos del servicio (tipo de piel, largo de cabello, diseño de referencia), si venís con acompañante y alergias (ver punto 7). Al pagar la seña: solo el identificador del pago. Los datos de tu tarjeta los procesa Mercado Pago y no llegan a Nexa. Si la tienda está activa y comprás productos: los productos, la dirección de entrega y tu teléfono. Datos técnicos: dirección IP, navegador y cookies de sesión, para mantener tu sesión y detectar fraude.',
   },
   {
     title: '3. Para qué los usamos.',
@@ -20,7 +20,7 @@ const SECTIONS: { title: string; text: string }[] = [
   },
   {
     title: '4. Con quién los compartimos.',
-    text: 'Con proveedores técnicos, solo para prestar el servicio: Supabase y Amazon Web Services (base de datos), Render y Vercel (servidores), Brevo (envío de correos) y Mercado Pago (recibe tu nombre, correo y el monto del pago; la seña se acredita directamente en la cuenta de Loren). Si en el futuro se activa el chatbot de WhatsApp, Meta recibiría tu teléfono y tus mensajes. Solo compartimos tus datos con una autoridad si una ley o una orden judicial lo exige.',
+    text: 'Con proveedores técnicos, solo para prestar el servicio: Supabase y Amazon Web Services (base de datos), Render y Vercel (servidores), Brevo (envío de correos) y Mercado Pago (recibe tu nombre, correo y el monto del pago; la seña se acredita directamente en la cuenta de Loren). Solo compartimos tus datos con una autoridad si una ley o una orden judicial lo exige.',
   },
   {
     title: '5. Transferencia internacional de datos.',
@@ -40,7 +40,7 @@ const SECTIONS: { title: string; text: string }[] = [
   },
   {
     title: '9. Cookies.',
-    text: 'Usamos cookies de sesión necesarias para que puedas ingresar: access_token (dura 15 minutos) y refresh_token (dura 7 días). Aunque el inicio de sesión con Google y Facebook está deshabilitado, las herramientas de esas empresas pueden estar cargadas en el sitio y colocar cookies propias en tu navegador (Google Analytics, Meta Pixel) hasta que se retiren; estamos trabajando en eso. Podés borrar las cookies desde tu navegador; si lo hacés, se cierra tu sesión.',
+    text: 'Usamos cookies de sesión necesarias para que puedas ingresar: access_token (dura 15 minutos) y refresh_token (dura 7 días). No usamos cookies de publicidad ni de seguimiento, y el sitio no carga herramientas de análisis de Google ni de Meta. Podés borrar las cookies desde tu navegador; si lo hacés, se cierra tu sesión.',
   },
   {
     title: '10. Seguridad.',
@@ -56,7 +56,7 @@ const SECTIONS: { title: string; text: string }[] = [
   },
   {
     title: '13. Cambios en esta política.',
-    text: 'Si cambiamos esta política, publicamos la nueva versión con su fecha y te pedimos que la aceptes de nuevo. Guardamos la fecha, la hora y la versión que aceptaste.',
+    text: 'Si cambiamos esta política, publicamos la nueva versión en esta página, con su número y su fecha de última actualización. Guardamos la fecha, la hora y la versión que aceptaste al crear tu cuenta.',
   },
 ]
 
